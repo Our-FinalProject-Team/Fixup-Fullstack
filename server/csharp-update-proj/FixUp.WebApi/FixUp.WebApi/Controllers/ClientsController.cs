@@ -86,11 +86,4 @@ public class ClientsController : ControllerBase
         if (response == null) return Unauthorized("אימייל או סיסמה שגויים");
         return Ok(response);
     }
-    [HttpPut("reset-password")]
-    public async Task<IActionResult> ResetPassword([FromQuery] string email, [FromQuery] string newPassword)
-    {
-        var success = await _service.UpdatePasswordAsync(email, newPassword);
-        if (!success) return NotFound("לא נמצא משתמש פעיל");
-        return Ok("הסיסמה עודכנה בהצלחה");
-    }
 }

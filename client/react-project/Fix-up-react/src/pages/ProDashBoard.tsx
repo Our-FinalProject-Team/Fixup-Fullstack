@@ -120,7 +120,7 @@ useEffect(() => {
         if (professionalCategory !== null && professionalCategory > 0) {
             try {
                 // קריאה לשרת לקבלת הודעות ישנות של הקטגוריה הזו
-                const response = await api.get(`/Messages/category/${professionalCategory}`);
+                const response = await api.get(`/Message/category/${professionalCategory}`);
                 
                 // עדכון ה-State עם מה שחזר מה-DB
                 console.log(response.data);

@@ -98,13 +98,5 @@ namespace FixUp.WebApi.Controllers
             if (response == null) return Unauthorized("אימייל או סיסמה שגויים");
             return Ok(response);
         }
-
-        [HttpPut("reset-password")]
-        public async Task<IActionResult> ResetPassword([FromQuery] string email, [FromQuery] string newPassword)
-        {
-            var success = await _profService.UpdatePasswordAsync(email, newPassword);
-            if (!success) return NotFound("לא נמצא משתמש פעיל");
-            return Ok("הסיסמה עודכנה בהצלחה");
-        }
     }
 }

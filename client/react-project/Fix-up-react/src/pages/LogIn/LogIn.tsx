@@ -73,7 +73,8 @@ export default function LogIn() {
     }     
     catch (error: any) {
   console.error(error);
-  const errorMessage = error.response?.data?.title || "אירעה שגיאה בחיבור";
+  const data = error.response?.data;
+  const errorMessage = (typeof data === "string" && data) || data?.title || "אירעה שגיאה בחיבור";
   toast({
     title: "שגיאה בכניסה",
     description: errorMessage,

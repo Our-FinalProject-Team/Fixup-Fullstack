@@ -1,6 +1,7 @@
 ﻿using FixUp.Repository.Interfaces;
 using FixUp.Repository.Models;
 using FixUp.Repository.Repositories;
+using FixUp.Service;
 using FixUp.Service.Interfaces;
 using FixUp.Service.Interfases;
 using FixUp.Service.Services;
@@ -142,6 +143,26 @@ app.UseStaticFiles();
 app.UseRouting();
 
 app.UseCors("SignalRPolicy");
+
+// Must come after UseCors, so that error responses also carry the CORS headers
+app.Use(async (context, next) =>
+{
+    try
+    {
+        await next();
+    }
+    catch (BusinessRuleException ex) when (!context.Response.HasStarted)
+    {
+        context.Response.StatusCode = StatusCodes.Status400BadRequest;
+        await context.Response.WriteAsync(ex.Message);
+    }
+    catch (Exception ex) when (!context.Response.HasStarted)
+    {
+        app.Logger.LogError(ex, "Unhandled error on {Method} {Path}", context.Request.Method, context.Request.Path);
+        context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+        await context.Response.WriteAsync("אירעה שגיאה בשרת, נסו שוב בעוד רגע");
+    }
+});
 
 app.UseAuthentication();
 app.UseAuthorization();

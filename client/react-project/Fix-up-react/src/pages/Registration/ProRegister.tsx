@@ -151,11 +151,12 @@ export default function Registration() {
   
     } 
     catch (error: any) {
-        console.log(error.response.data);
+        console.error(error);
+        const data = error.response?.data;
 
      toast({
       title: "שגיאה ברישום",
-      description: error.response?.data,
+      description: (typeof data === "string" && data) || data?.title || "אירעה שגיאה ברישום, נסו שוב",
       variant: "destructive",
      duration: 3000, // ההודעה תיעלם אוטומטית אחרי 3 שניות
 

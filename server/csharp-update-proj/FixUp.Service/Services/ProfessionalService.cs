@@ -34,7 +34,7 @@ namespace FixUp.Service.Services
             var results = new List<ValidationResult>();
             if (!Validator.TryValidateObject(dto, context, results, true))
             {
-                throw new Exception(results.First().ErrorMessage);
+                throw new BusinessRuleException(results.First().ErrorMessage);
             }
         }
 
@@ -111,13 +111,13 @@ namespace FixUp.Service.Services
 
             // בדיקת סיסמה
             if (string.IsNullOrWhiteSpace(password) || password.Length < 6 || !password.Any(char.IsDigit) || !password.Any(char.IsLetter))
-                throw new Exception("הסיסמה חייבת להיות באורך 6 תווים לפחות ולשלב אותיות ומספרים");
+                throw new BusinessRuleException("הסיסמה חייבת להיות באורך 6 תווים לפחות ולשלב אותיות ומספרים");
 
             var professionals = await _professionalRepository.GetAllProfessionalsAsync();
             var existingProf = professionals.FirstOrDefault(p => p.Email.Equals(profDto.Email, StringComparison.OrdinalIgnoreCase));
 
             if (existingProf != null && !existingProf.IsDeleted)
-                throw new Exception("משתמש פעיל עם אימייל זה כבר קיים");
+                throw new BusinessRuleException("משתמש פעיל עם אימייל זה כבר קיים");
 
             string passwordHash = BCrypt.Net.BCrypt.HashPassword(password);
 

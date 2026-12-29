@@ -228,7 +228,7 @@ return (
       {/* Results Count */}
       <div className="flex items-center justify-between mb-6">
         <p className="text-gray-600">
-          שירותים זמינים: <span className="font-semibold text-gray-900">{filteredServices.length}</span>
+          {!isLoading && !error && <>שירותים זמינים: <span className="font-semibold text-gray-900">{filteredServices.length}</span></>}
         </p>
       </div>
 
@@ -296,7 +296,15 @@ return (
         </AnimatePresence>
       </div>
 
-      {filteredServices.length === 0 && (
+      {isLoading && (
+        <p className="text-center py-16 text-gray-600">טוען שירותים... הטעינה הראשונה יכולה לקחת עד דקה</p>
+      )}
+
+      {!isLoading && error && (
+        <p className="text-center py-16 text-gray-600">לא הצלחנו לטעון את השירותים. רעננו את הדף ונסו שוב.</p>
+      )}
+
+      {!isLoading && !error && filteredServices.length === 0 && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
